@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calm Waters Ecolodge | Eco Retreat & Garden Restaurant</title>
+  <style>
+    /* Global Styles & Variables */
+    :root {
+      --primary-color: #2e5a44;
+      --accent-color: #d4a359;
+      --bg-light: #f8f6f0;
+      --text-dark: #2c3531;
+      --text-muted: #5a6561;
+      --white: #ffffff;
+      --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #214332;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                  url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
+      padding: 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* Booking Bar */
+    .booking-bar {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: -3rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .booking-field {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .booking-field label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .booking-field input, .booking-field select {
+      padding: 0.6rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    /* Sections Container */
+    .section {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+
+    /* Features / Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-price {
+      color: var(--accent-color);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 5rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+      .booking-bar { flex-direction: column; margin-top: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="#" class="logo">🌿 Calm Waters Ecolodge</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#cottages">Stay</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn-primary">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Serenity on Lake Victoria</h1>
+    <p>Experience sustainable luxury, lush gardens, and tranquil nature stay in Entebbe.</p>
+  </section>
+
+  <!-- Availability Bar -->
+  <div class="booking-bar" id="booking">
+    <div class="booking-field">
+      <label for="checkin">Check-in Date</label>
+      <input type="date" id="checkin">
+    </div>
+    <div class="booking-field">
+      <label for="checkout">Check-out Date</label>
+      <input type="date" id="checkout">
+    </div>
+    <div class="booking-field">
+      <label for="guests">Guests</label>
+      <select id="guests">
+        <option>1 Adult</option>
+        <option selected>2 Adults</option>
+        <option>Family (3-4)</option>
+      </select>
+    </div>
+    <div class="booking-field" style="justify-content: flex-end;">
+      <button class="btn-primary" onclick="alert('Searching availability...')">Check Availability</button>
+    </div>
+  </div>
+
+  <!-- Accommodations Section -->
+  <section class="section" id="cottages">
+    <h2 class="section-title">Eco Cottages & Suites</h2>
+    <p class="section-subtitle">Designed to harmoniously integrate with the natural surroundings.</p>
+    
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=600&q=80" alt="Lakefront Cottage">
+        <div class="card-body">
+          <h3 class="card-title">Lakefront Eco Cottage</h3>
+          <p class="card-price">From $120 / night</p>
+          <p>Private wooden balcony overlooking the lake, king bed, and solar-powered amenities.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Garden Suite">
+        <div class="card-body">
+          <h3 class="card-title">Botanical Garden Suite</h3>
+          <p class="card-price">From $95 / night</p>
+          <p>Surrounded by tropical plants, birdsong, and quiet nature trails.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Family Eco Villa">
+        <div class="card-body">
+          <h3 class="card-title">Family Haven Villa</h3>
+          <p class="card-price">From $180 / night</p>
+          <p>Spacious two-bedroom eco-lodge with private lounge and outdoor dining deck.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining Section -->
+  <section class="section" id="dining">
+    <h2 class="section-title">Farm-to-Table Dining</h2>
+    <p class="section-subtitle">Fresh local organic meals prepared daily with ingredients from our gardens.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>Calm Waters Ecolodge</h3>
+        <p>Bugiri-Bukasa, along Lake Victoria shoreline,<br>Entebbe, Uganda</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p>Phone: +256 772 979425</p>
+        <p>Email: reservations@calmwaterslodge.com</p>
+      </div>
+      <div class="footer-col">
+        <h3>Hours</h3>
+        <p>Front Desk: 24/7</p>
+        <p>Restaurant: 7:00 AM - 10:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Calm Waters Ecolodge. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
